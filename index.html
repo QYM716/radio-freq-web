@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>153‑30000kHz 单点频率速查表</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#f4f7fa;color:#222;padding:16px;max-width:1300px;margin:0 auto;}
+h1{font-size:22px;margin-bottom:8px;color:#1a365d;}
+.desc{font-size:14px;color:#444;margin-bottom:16px;line-height:1.5;}
+.warn{background:#fff3cd;border:1px solid #ffd480;padding:12px;border-radius:8px;margin-bottom:20px;font-size:14px;}
+.search-box{margin-bottom:18px;}
+#search{width:100%;padding:10px 12px;font-size:16px;border:1px solid #bbb;border-radius:6px;}
+.category{margin-bottom:24px;border:1px solid #d8e2ec;border-radius:10px;overflow:hidden;background:#fff;}
+.cat-title{background:#2b549c;color:#fff;padding:10px 14px;font-size:17px;font-weight:600;}
+table{width:100%;border-collapse:collapse;}
+th{background:#e8f0fb;text-align:left;padding:9px 10px;font-size:14px;}
+td{padding:9px 10px;border-bottom:1px solid #eee;font-size:14px;}
+tr:nth-child(even){background:#f8fafc;}
+.tag-broadcast{display:inline-block;background:#2563eb;color:#fff;padding:2px 6px;border-radius:4px;font-size:12px;}
+.tag-ham{display:inline-block;background:#059669;color:#fff;padding:2px 6px;border-radius:4px;font-size:12px;}
+.tag-emerg{display:inline-block;background:#dc2626;color:#fff;padding:2px 6px;border-radius:4px;font-size:12px;}
+.tag-digital{display:inline-block;background:#0284c7;color:#fff;padding:2px 6px;border-radius:4px;font-size:12px;}
+.tag-mode{display:inline-block;background:#475569;color:#fff;padding:2px 6px;border-radius:4px;font-size:12px;}
+.tag-foreign{display:inline-block;background:#7c3aed;color:#fff;padding:2px 6px;border-radius:4px;font-size:12px;}
+.tag-hamlisten{display:inline-block;background:#d97706;color:#fff;padding:2px 6px;border-radius:4px;font-size:12px;}
+@media(max-width:768px){td,th{padding:6px 6px;font-size:12px;}}
+</style>
+</head>
+<body>
+<h1>153‑30000kHz 单点频率速查表</h1>
+<div class="desc">
+单位：kHz；水坑=爱好者聚集点；本表仅用于接收收听。
+模式释义：AM调幅，LSB下边带，USB上边带，CW摩尔斯，RTTY电传，FT8数字，DRM数字短波，FAX气象传真。
+</div>
+<div class="warn">
+⚠️法律提醒：仅接收广播合法；任何无线电发射操作，需要取得无线电管理部门执照，私自发射属于违法行为。短波广播会随季节时间表变更，部分时段停播属于正常。
+</div>
+<div class="search-box">
+<input id="search" placeholder="搜索频率、模式、电台，例如：639、7215、usb、cw、fax" oninput="filterTable()">
+</div>
+
+<div class="category">
+<div class="cat-title">第一大类：国内正规广播电台</div>
+<table class="freq-table">
+<thead>
+<tr><th>频率(kHz)</th><th>名称</th><th>标记</th><th>接收模式</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>639</td><td>中国之声</td><td><span class="tag-broadcast">中波广播</span></td><td><span class="tag-mode">AM</span></td><td>中国之声全国主中波频点</td></tr>
+<tr><td>756</td><td>中国之声</td><td><span class="tag-broadcast">中波广播</span></td><td><span class="tag-mode">AM</span></td><td>中国之声中波</td></tr>
+<tr><td>945</td><td>中国之声</td><td><span class="tag-broadcast">中波广播</span></td><td><span class="tag-mode">AM</span></td><td>中国之声中波</td></tr>
+<tr><td>981</td><td>中国之声</td><td><span class="tag-broadcast">中波广播</span></td><td><span class="tag-mode">AM</span></td><td>中国之声中波</td></tr>
+<tr><td>1008</td><td>中国之声</td><td><span class="tag-broadcast">中波广播</span></td><td><span class="tag-mode">AM</span></td><td>中国之声中波</td></tr>
+<tr><td>1377</td><td>中国之声</td><td><span class="tag-broadcast">中波广播</span></td><td><span class="tag-mode">AM</span></td><td>中国之声中波</td></tr>
+<tr><td>4460</td><td>中国之声短波</td><td><span class="tag-broadcast">短波广播</span></td><td><span class="tag-mode">AM</span></td><td>夜间短波，覆盖西部边疆</td></tr>
+<tr><td>5030</td><td>中国之声短波</td><td><span class="tag-broadcast">短波广播</span></td><td><span class="tag-mode">AM</span></td><td>夜间短波</td></tr>
+<tr><td>6030</td><td>中国之声短波</td><td><span class="tag-broadcast">短波广播</span></td><td><span class="tag-mode">AM</span></td><td>晨昏时段短波</td></tr>
+<tr><td>7230</td><td>中国之声短波</td><td><span class="tag-broadcast">短波广播</span></td><td><span class="tag-mode">AM</span></td><td>夜间常用短波</td></tr>
+<tr><td>7290</td><td>中国之声短波</td><td><span class="tag-broadcast">短波广播</span></td><td><span class="tag-mode">AM</span></td><td>夜间常用短波</td></tr>
+<tr><td>9455</td><td>中国之声短波</td><td><span class="tag-broadcast">短波广播</span></td><td><span class="tag-mode">AM</span></td><td>白天短波</td></tr>
+<tr><td>9675</td><td>中国之声短波</td><td><span class="tag-broadcast">短波广播</span></td><td><span class="tag-mode">AM</span></td><td>白天短波</td></tr>
+<tr><td>11720</td><td>中国之声短波</td><td><span class="tag-broadcast">短波广播</span></td><td><span class="tag-mode">AM</span></td><td>白天短波</td></tr>
+<tr><td>15370</td><td>中国之声短波</td><td><span class="tag-broadcast">短波广播</span></td><td><span class="tag-mode">AM</span></td><td>白天远距离短波</td></tr>
+<tr><td>549</td><td>中华之声</td><td><span class="tag-broadcast">对台广播</span></td><td><span class="tag-mode">AM</span></td><td>中华之声中波</td></tr>
+<tr><td>5925</td><td>中华之声短波</td><td><span class="tag-broadcast">对台广播</span></td><td><span class="tag-mode">AM</span></td><td>夜间对台短波</td></tr>
+<tr><td>7385</td><td>中华之声短波</td><td><span class="tag-broadcast">对台广播</span></td><td><span class="tag-mode">AM</span></td><td>晨昏对台短波</td></tr>
+<tr><td>684</td><td>神州之声</td><td><span class="tag-broadcast">对台广播</span></td><td><span class="tag-mode">AM</span></td><td>神州之声中波</td></tr>
+<tr><td>6165</td><td>神州之声短波</td><td><span class="tag-broadcast">对台广播</span></td><td><span class="tag-mode">AM</span></td><td>夜间对台短波</td></tr>
+<tr><td>2310</td><td>国内热带短波</td><td><span class="tag-broadcast">热带短波</span></td><td><span class="tag-mode">AM</span></td><td>南亚方向夜间广播</td></tr>
+<tr><td>2485</td><td>国内热带短波</td><td><span class="tag-broadcast">热带短波</span></td><td><span class="tag-mode">AM</span></td><td>非洲区域广播</td></tr>
+<tr><td>3210</td><td>国内热带短波</td><td><span class="tag-broadcast">热带短波</span></td><td><span class="tag-mode">AM</span></td><td>东南亚广播</td></tr>
+<tr><td>4915</td><td>国内热带短波</td><td><span class="tag-broadcast">热带短波</span></td><td><span class="tag-mode">AM</span></td><td>东南亚广播</td></tr>
+<tr><td>5960</td><td>CRI国际短波</td><td><span class="tag-broadcast">国际短波</span></td><td><span class="tag-mode">AM</span></td><td>夜间华语对外广播</td></tr>
+<tr><td>9650</td><td>CRI国际短波</td><td><span class="tag-broadcast">国际短波</span></td><td><span class="tag-mode">AM</span></td><td>华语对外广播主力频点</td></tr>
+<tr><td>11720</td><td>CRI国际短波</td><td><span class="tag-broadcast">国际短波</span></td><td><span class="tag-mode">AM</span></td><td>白天跨洋对外广播</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="category">
+<div class="cat-title">第二大类：周边国家国际广播（朝鲜、韩国、日本、越南、泰国、缅甸）</div>
+<table class="freq-table">
+<thead>
+<tr><th>频率(kHz)</th><th>名称</th><th>标记</th><th>接收模式</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>7140</td><td>朝鲜之声 VOK</td><td><span class="tag-foreign">朝鲜广播</span></td><td><span class="tag-mode">AM</span></td><td>中文对外广播，清晨傍晚信号好</td></tr>
+<tr><td>9345</td><td>朝鲜之声 VOK</td><td><span class="tag-foreign">朝鲜广播</span></td><td><span class="tag-mode">AM</span></td><td>中文对外广播</td></tr>
+<tr><td>9445</td><td>朝鲜之声 VOK</td><td><span class="tag-foreign">朝鲜广播</span></td><td><span class="tag-mode">AM</span></td><td>午后‑傍晚可接收</td></tr>
+<tr><td>11635</td><td>朝鲜之声 VOK</td><td><span class="tag-foreign">朝鲜广播</span></td><td><span class="tag-mode">AM</span></td><td>清晨接收效果佳</td></tr>
+<tr><td>6095</td><td>韩国国际广播 KBS</td><td><span class="tag-foreign">韩国广播</span></td><td><span class="tag-mode">AM</span></td><td>中文广播，晚间时段</td></tr>
+<tr><td>7215</td><td>韩国国际广播 KBS</td><td><span class="tag-foreign">韩国广播</span></td><td><span class="tag-mode">AM</span></td><td>早晨中文广播</td></tr>
+<tr><td>9770</td><td>韩国国际广播 KBS</td><td><span class="tag-foreign">韩国广播</span></td><td><span class="tag-mode">AM</span></td><td>晚间东南亚方向中文广播</td></tr>
+<tr><td>9560</td><td>日本NHK世界台</td><td><span class="tag-foreign">日本广播</span></td><td><span class="tag-mode">AM</span></td><td>清晨中文广播</td></tr>
+<tr><td>6090</td><td>日本NHK世界台</td><td><span class="tag-foreign">日本广播</span></td><td><span class="tag-mode">AM</span></td><td>傍晚‑夜间中文广播</td></tr>
+<tr><td>11825</td><td>日本NHK世界台</td><td><span class="tag-foreign">日本广播</span></td><td><span class="tag-mode">AM</span></td><td>白天中文广播</td></tr>
+<tr><td>7220</td><td>越南对外广播</td><td><span class="tag-foreign">越南广播</span></td><td><span class="tag-mode">AM</span></td><td>对华中文短波，傍晚接收</td></tr>
+<tr><td>9730</td><td>越南对外广播</td><td><span class="tag-foreign">越南广播</span></td><td><span class="tag-mode">AM</span></td><td>夜间对华广播频点</td></tr>
+<tr><td>5875</td><td>泰国国家广播</td><td><span class="tag-foreign">泰国广播</span></td><td><span class="tag-mode">AM</span></td><td>傍晚对外广播</td></tr>
+<tr><td>9390</td><td>泰国国家广播</td><td><span class="tag-foreign">泰国广播</span></td><td><span class="tag-mode">AM</span></td><td>夜间对华广播频点</td></tr>
+<tr><td>4725</td><td>缅甸国家广播</td><td><span class="tag-foreign">缅甸广播</span></td><td><span class="tag-mode">AM</span></td><td>热带波段，夜间可接收</td></tr>
+<tr><td>5040</td><td>缅甸国家广播</td><td><span class="tag-foreign">缅甸广播</span></td><td><span class="tag-mode">AM</span></td><td>热带波段，夜间信号较强</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="category">
+<div class="cat-title">第三大类：业余无线电通联水坑（HAM互相通联）</div>
+<table class="freq-table">
+<thead>
+<tr><th>频率(kHz)</th><th>名称</th><th>标记</th><th>接收模式</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>1830</td><td>160米业余语音水坑</td><td><span class="tag-ham">业余‑SSB</span></td><td><span class="tag-mode">LSB</span></td><td>夜间业余语音联络点</td></tr>
+<tr><td>3580</td><td>80米CW水坑</td><td><span class="tag-ham">业余‑CW</span></td><td><span class="tag-mode">CW</span></td><td>夜间全球CW聚集点</td></tr>
+<tr><td>3630</td><td>80米SSB水坑</td><td><span class="tag-ham">业余‑SSB</span></td><td><span class="tag-mode">LSB</span></td><td>夜间语音联络</td></tr>
+<tr><td>5357</td><td>60米业余语音</td><td><span class="tag-ham">业余‑SSB</span></td><td><span class="tag-mode">LSB</span></td><td>60米公用业余频率</td></tr>
+<tr><td>7060</td><td>40米国内SSB水坑</td><td><span class="tag-ham">业余‑SSB</span></td><td><span class="tag-mode">LSB</span></td><td>国内ham语音常用点</td></tr>
+<tr><td>7110</td><td>40米CW水坑</td><td><span class="tag-ham">业余‑CW</span></td><td><span class="tag-mode">CW</span></td><td>40米摩尔斯聚集点</td></tr>
+<tr><td>14040</td><td>20米CW全球水坑</td><td><span class="tag-ham">业余‑CW</span></td><td><span class="tag-mode">CW</span></td><td>白天DX摩尔斯核心点</td></tr>
+<tr><td>14270</td><td>20米SSB DX水坑</td><td><span class="tag-ham">业余‑SSB</span></td><td><span class="tag-mode">USB</span></td><td>全世界最繁忙SSB联络点</td></tr>
+<tr><td>14300</td><td>20米FT8数字水坑</td><td><span class="tag-digital">业余‑数字</span></td><td><span class="tag-mode">USB‑FT8</span></td><td>FT8数字通信最繁忙点</td></tr>
+<tr><td>18095</td><td>17米FT8数字水坑</td><td><span class="tag-digital">业余‑数字</span></td><td><span class="tag-mode">USB‑FT8</span></td><td>17米FT8常用</td></tr>
+<tr><td>18130</td><td>17米SSB水坑</td><td><span class="tag-ham">业余‑SSB</span></td><td><span class="tag-mode">USB</span></td><td>中短距离白天DX</td></tr>
+<tr><td>21074</td><td>15米FT8数字水坑</td><td><span class="tag-digital">业余‑数字</span></td><td><span class="tag-mode">USB‑FT8</span></td><td>15米FT8</td></tr>
+<tr><td>21330</td><td>15米SSB水坑</td><td><span class="tag-ham">业余‑SSB</span></td><td><span class="tag-mode">USB</span></td><td>太阳活动高年DX</td></tr>
+<tr><td>24940</td><td>12米SSB水坑</td><td><span class="tag-ham">业余‑SSB</span></td><td><span class="tag-mode">USB</span></td><td>高太阳活动可用</td></tr>
+<tr><td>28074</td><td>10米FT8数字水坑</td><td><span class="tag-digital">业余‑数字</span></td><td><span class="tag-mode">USB‑FT8</span></td><td>10米FT8</td></tr>
+<tr><td>28450</td><td>10米SSB水坑</td><td><span class="tag-ham">业余‑SSB</span></td><td><span class="tag-mode">USB</span></td><td>突发E传播经常热闹</td></tr>
+<tr><td>29200</td><td>10米FM呼叫点</td><td><span class="tag-ham">业余‑FM</span></td><td><span class="tag-mode">FM</span></td><td>10米FM呼叫频率</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="category">
+<div class="cat-title">第四大类：爱好者热门守听信号（DX广播、信标、气象、DRM）</div>
+<table class="freq-table">
+<thead>
+<tr><th>频率(kHz)</th><th>名称</th><th>标记</th><th>接收模式</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>3555</td><td>业余无线电信标集群</td><td><span class="tag-hamlisten">传播信标</span></td><td><span class="tag-mode">CW</span></td><td>80米波段信标，用于判断电离层传播</td></tr>
+<tr><td>7030</td><td>40米业余信标</td><td><span class="tag-hamlisten">传播信标</span></td><td><span class="tag-mode">CW</span></td><td>监测中短波夜间传播状态</td></tr>
+<tr><td>14100</td><td>20米全球信标网HB4G</td><td><span class="tag-hamlisten">传播信标</span></td><td><span class="tag-mode">CW</span></td><td>全球最著名短波信标，DXer必守听</td></tr>
+<tr><td>18110</td><td>17米全球信标</td><td><span class="tag-hamlisten">传播信标</span></td><td><span class="tag-mode">CW</span></td><td>判断17米波段是否开通</td></tr>
+<tr><td>21150</td><td>15米全球信标</td><td><span class="tag-hamlisten">传播信标</span></td><td><span class="tag-mode">CW</span></td><td>白天DX传播监测</td></tr>
+<tr><td>24930</td><td>12米全球信标</td><td><span class="tag-hamlisten">传播信标</span></td><td><span class="tag-mode">CW</span></td><td>高太阳活动期才容易听到</td></tr>
+<tr><td>28200</td><td>10米全球信标</td><td><span class="tag-hamlisten">传播信标</span></td><td><span class="tag-mode">CW</span></td><td>E层传播出现时信号很强</td></tr>
+<tr><td>4250</td><td>海洋气象传真FAX</td><td><span class="tag-hamlisten">气象传真</span></td><td><span class="tag-mode">FAX‑USB</span></td><td>海洋天气图，无线电爱好者热门接收</td></tr>
+<tr><td>6300</td><td>海洋气象传真FAX</td><td><span class="tag-hamlisten">气象传真</span></td><td><span class="tag-mode">FAX‑USB</span></td><td>远洋气象图，夜间效果好</td></tr>
+<tr><td>8642</td><td>海洋气象传真FAX</td><td><span class="tag-hamlisten">气象传真</span></td><td><span class="tag-mode">FAX‑USB</span></td><td>白天气象传真图</td></tr>
+<tr><td>7350</td><td>DRM数字短波测试广播</td><td><span class="tag-hamlisten">DRM数字广播</span></td><td><span class="tag-mode">DRM</span></td><td>数字短波实验，需要支持DRM的接收机</td></tr>
+<tr><td>9400</td><td>DRM数字短波广播</td><td><span class="tag-hamlisten">DRM数字广播</span></td><td><span class="tag-mode">DRM</span></td><td>部分对外DRM播出</td></tr>
+<tr><td>12080</td><td>DRM数字短波广播</td><td><span class="tag-hamlisten">DRM数字广播</span></td><td><span class="tag-mode">DRM</span></td><td>白天DRM数字信号</td></tr>
+<tr><td>7490</td><td>国际DX热门广播频点</td><td><span class="tag-hamlisten">DX广播热点</span></td><td><span class="tag-mode">AM</span></td><td>DX收听圈热门，多国广播争夺此段</td></tr>
+<tr><td>9265</td><td>国际DX热门广播频点</td><td><span class="tag-hamlisten">DX广播热点</span></td><td><span class="tag-mode">AM</span></td><td>傍晚DX收听的黄金频点</td></tr>
+<tr><td>11940</td><td>国际DX热门广播频点</td><td><span class="tag-hamlisten">DX广播热点</span></td><td><span class="tag-mode">AM</span></td><td>白天远距离DX收听热点</td></tr>
+<tr><td>13630</td><td>国际DX热门广播频点</td><td><span class="tag-hamlisten">DX广播热点</span></td><td><span class="tag-mode">AM</span></td><td>高波段DX，太阳高年信号丰富</td></tr>
+<tr><td>5180</td><td>热带波段DX热点</td><td><span class="tag-hamlisten">DX广播热点</span></td><td><span class="tag-mode">AM</span></td><td>热带波段，夜间大量亚非拉本地电台</td></tr>
+<tr><td>4840</td><td>热带波段DX热点</td><td><span class="tag-hamlisten">DX广播热点</span></td><td><span class="tag-mode">AM</span></td><td>夜间极易收到东南亚、南亚本地台</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="category">
+<div class="cat-title">第五大类：海事通信（遇险、船舶电传）</div>
+<table class="freq-table">
+<thead>
+<tr><th>频率(kHz)</th><th>名称</th><th>标记</th><th>接收模式</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>512</td><td>NAVTEX海事电传</td><td><span class="tag-emerg">海事</span></td><td><span class="tag-mode">RTTY</span></td><td>航行警告海事电传</td></tr>
+<tr><td>2182</td><td>海事全球遇险呼叫</td><td><span class="tag-emerg">海事遇险</span></td><td><span class="tag-mode">AM</span></td><td>海上遇险求救核心频率</td></tr>
+<tr><td>4230</td><td>海上RTTY海事</td><td><span class="tag-emerg">海事</span></td><td><span class="tag-mode">RTTY</span></td><td>船舶电传报文</td></tr>
+<tr><td>8414.5</td><td>海事高频RTTY</td><td><span class="tag-emerg">海事</span></td><td><span class="tag-mode">RTTY</span></td><td>远洋船舶电传</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="category">
+<div class="cat-title">第六大类：授时标准频率</div>
+<table class="freq-table">
+<thead>
+<tr><th>频率(kHz)</th><th>名称</th><th>标记</th><th>接收模式</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>5000</td><td>WWV授时台</td><td><span class="tag-broadcast">授时</span></td><td><span class="tag-mode">CW</span></td><td>标准时间摩尔斯信号</td></tr>
+<tr><td>10000</td><td>WWV授时台</td><td><span class="tag-broadcast">授时</span></td><td><span class="tag-mode">CW</span></td><td>国际标准时间频率</td></tr>
+<tr><td>15000</td><td>WWV授时台</td><td><span class="tag-broadcast">授时</span></td><td><span class="tag-mode">CW</span></td><td>授时+海洋气象</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="category">
+<div class="cat-title">第七大类：CB市民波段</div>
+<table class="freq-table">
+<thead>
+<tr><th>频率(kHz)</th><th>名称</th><th>标记</th><th>接收模式</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>26965</td><td>CB‑1信道</td><td><span class="tag-ham">CB民用</span></td><td><span class="tag-mode">AM</span></td><td>CB市民波段1频道</td></tr>
+<tr><td>27065</td><td>CB‑11信道</td><td><span class="tag-ham">CB民用</span></td><td><span class="tag-mode">AM/FM</span></td><td>CB呼叫常用信道</td></tr>
+<tr><td>27185</td><td>CB‑23信道</td><td><span class="tag-ham">CB民用</span></td><td><span class="tag-mode">AM/USB</span></td><td>CB SSB常用信道</td></tr>
+</tbody>
+</table>
+</div>
+
+<script>
+function filterTable(){
+    let kw = document.getElementById('search').value.trim().toLowerCase();
+    document.querySelectorAll('.freq-table tbody tr').forEach(tr=>{
+        let txt = tr.innerText.toLowerCase();
+        tr.style.display = (kw==='' || txt.includes(kw)) ? '' : 'none';
+    });
+}
+</script>
+</body>
+</html>
